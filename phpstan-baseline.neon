@@ -1,0 +1,2257 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Variable \$updated_amount might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: BACKEND_PROCESSING_CODE.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: BACKEND_PROCESSING_CODE.php
+
+		-
+			message: '#^Binary operation "\-" between float and string results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to method process_payment_manual\(\) on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Comparison operation "\=\=" between 0 and array results in an error\.$#'
+			identifier: equal.invalid
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant DB_NAME not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 29
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Default value of the parameter \#3 \$csv_data \(string\) of method Wallet_System_For_Woocommerce_Admin\:\:export_data_csv_for_all_transaction\(\) is incompatible with type array\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Expression "array\(''msg'' \=\> \$wps_wsfw_error_text, ''msgType'' \=\> ''error''\)" on a separate line does not do anything\.$#'
+			identifier: expr.resultUnused
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Instantiated class Wallet_Credit_Payment_Gateway not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Loose comparison using \=\= between '''' and int\<1, max\> will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 6
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Admin\:\:wps_wsfw_user_count\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[mixed\] \$order_id is the current order id\.\)\: Unexpected token "\[", expected type at offset 68 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$end_date date range to\.\)\: Unexpected token "\[", expected type at offset 141 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$start_date date range from\.\)\: Unexpected token "\[", expected type at offset 94 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$user_id is the selected user id\.\)\: Unexpected token "\[", expected type at offset 42 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$amount of method WC_Order_Item_Fee\:\:set_total\(\) expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$postarr of function wp_update_post expects array\{ID\?\: int, post_author\?\: int, post_date\?\: string, post_date_gmt\?\: string, post_content\?\: string, post_content_filtered\?\: string, post_title\?\: string, post_excerpt\?\: string, \.\.\.\}, WP_Post given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function wps_wallet_wc_price_args expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Order_Item_Fee\:\:set_amount\(\) expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function add_action expects callable\(\)\: mixed, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#2 \$wps_wsfw_gen_flag of method Wallet_System_For_Woocommerce_Admin\:\:wsfw_admin_save_data\(\) expects string, false given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$priority of function add_action expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_script expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 8
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_style expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 8
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_register_script expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#5 \$media of function wp_enqueue_style expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between false and mixed will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Undefined variable\: \$send_email_enable$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Undefined variable\: \$user_id$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Undefined variable\: \$wps_wsfw_error_text$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$available_gateway in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 2
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$bank_transfer might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$order might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$paypal might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$send_email_enable in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$wsfw_button_index in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 8
+			path: admin/class-wallet-system-for-woocommerce-admin.php
+
+		-
+			message: '#^Method Wallet_Transaction_List_Table\:\:column_cb\(\) should return array but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Method Wallet_Transaction_List_Table\:\:get_users_wallet_transaction\(\) should return array but returns false\.$#'
+			identifier: return.type
+			count: 3
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Method Wallet_Transaction_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Method Wallet_Transaction_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but returns int\.$#'
+			identifier: return.type
+			count: 3
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Method Wallet_Transaction_List_Table\:\:wps_wpr_usort_reorder\(\) should return array but returns int\<\-1, 1\>\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$current_page is the current page number\.\)\: Unexpected token "\[", expected type at offset 107 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$user_count is the number of user\.\)\: Unexpected token "\[", expected type at offset 55 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$arr1 of function array_merge expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$data of method Wallet_Transaction_List_Table\:\:wps_wpr_sort_user_table\(\) expects object, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function usort expects callable\(mixed, mixed\)\: int, array\{\$this\(Wallet_Transaction_List_Table\), ''wps_wpr_usort…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-transaction-list-table.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Cannot access offset ''id'' on int\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 7
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Function confirm_updatewallet_for_all_user\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Function confirm_updatewallet_for_all_user\(\) should return array but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Method Wallet_User_Table\:\:table_data\(\) should return array\<string\> but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Method Wallet_User_Table\:\:table_data\(\) should return array\<string\> but returns list\<array\<string, string\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Offset string does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$current_page is the current page\.\)\: Unexpected token "\[", expected type at offset 64 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$current_page is the current page\.\)\: Unexpected token "\[", expected type at offset 91 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$per_page and number of per page\.\)\: Unexpected token "\[", expected type at offset 117 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$user_count is the all user number\.\)\: Unexpected token "\[", expected type at offset 38 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$item \(int\) of method Wallet_User_Table\:\:column_cb\(\) should be compatible with parameter \$item \(array\|object\) of method WP_List_Table\:\:column_cb\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$item \(string\) of method Wallet_User_Table\:\:column_default\(\) should be compatible with parameter \$item \(array\|object\) of method WP_List_Table\:\:column_default\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$num of function abs expects float\|int, string given\.$#'
+			identifier: argument.type
+			count: 6
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$num of function abs expects float\|int, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$query of class WP_User_Query constructor expects array\{blog_id\?\: int, role\?\: array\<string\>\|string, role__in\?\: array\<string\>, role__not_in\?\: array\<string\>, meta_key\?\: array\<string\>\|string, meta_value\?\: array\<string\>\|string, meta_compare\?\: string, meta_compare_key\?\: string, \.\.\.\}\|null, array\{fields\: ''ID'', number\: mixed, offset\: float\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Variable \$data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Variable \$mail_message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Variable \$transaction_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Variable \$transaction_type_1 might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Variable \$updated_wallet might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/class-wallet-user-table.php
+
+		-
+			message: '#^Call to method get_author\(\) on an unknown class WC_Product_Book\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/partials/class-wc-wallet-shop-order-data-store.php
+
+		-
+			message: '#^Call to method get_genre\(\) on an unknown class WC_Product_Book\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/partials/class-wc-wallet-shop-order-data-store.php
+
+		-
+			message: '#^Call to method get_id\(\) on an unknown class WC_Product_Book\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/partials/class-wc-wallet-shop-order-data-store.php
+
+		-
+			message: '#^Parameter \$wallet_shop_order of method WC_Wallet_Shop_Order_Data_Store\:\:create\(\) has invalid type WC_Product_Book\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/partials/class-wc-wallet-shop-order-data-store.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/wallet-system-for-woocommerce-buy-now-pay-later.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/wallet-system-for-woocommerce-cashback.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/wallet-system-for-woocommerce-general.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/partials/wallet-system-for-woocommerce-system-status.php
+
+		-
+			message: '#^Variable \$wp_key in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/partials/wallet-system-for-woocommerce-system-status.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/wallet-system-for-woocommerce-wallet-actions.php
+
+		-
+			message: '#^Function wps_wsfwrpa_get_ledger_table not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: admin/partials/wallet-system-for-woocommerce-wallet-credits-expiry.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/wallet-system-for-woocommerce-wallet-kyc.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''10'' and ''10'' will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''100'' and ''10'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''25'' and ''10'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Loose comparison using \=\= between ''50'' and ''10'' will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Variable \$transactions_total_count_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/wallet-system-wallet-transactions.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/wallet-system-withdrawal-setting.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wallet-system-withdrawal-setting.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wallet-system-withdrawal-setting.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wallet-system-withdrawal-setting.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: admin/partials/wps-edit-wallet.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function get_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wps-edit-wallet.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of function update_user_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/wps-edit-wallet.php
+
+		-
+			message: '#^Variable \$mail_message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/wps-edit-wallet.php
+
+		-
+			message: '#^Variable \$net_balance might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/wps-edit-wallet.php
+
+		-
+			message: '#^Variable \$transaction_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/wps-edit-wallet.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/wps-edit-wallet.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/wps-user-wallet-transactions.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wps-user-wallet-transactions.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/wps-user-wallet-transactions.php
+
+		-
+			message: '#^Variable \$user might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/wps-user-wallet-transactions.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 10
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with float\|int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Cannot access property \$comment_ID on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Cannot access property \$user_id on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Common\:\:wps_wps_gamification_feature_for_wallet_callback\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Common\:\:wps_wsfwp_show_common_converted_price\(\) should return float but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Common\:\:wsfw_cashback_on_complete_order\(\) with return type void returns false but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(WC_Product object \$product product object\.\)\: Unexpected token "object", expected variable at offset 154 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[int\]  \$order_id as order id\.\)\: Unexpected token "\[", expected type at offset 86 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$item is the order item\.\)\: Unexpected token "\[", expected type at offset 130 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$new_status as new order status\.\)\: Unexpected token "\[", expected type at offset 178 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$new_status is the new status\.\)\: Unexpected token "\[", expected type at offset 171 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$old_status as old order status\.\)\: Unexpected token "\[", expected type at offset 127 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$old_status is the previous status\.\)\: Unexpected token "\[", expected type at offset 117 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order_id is the order id\.\)\: Unexpected token "\[", expected type at offset 72 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order_total contain order totol amount\.\)\: Unexpected token "\[", expected type at offset 68 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$payment_mode is the payment method\.\)\: Unexpected token "\[", expected type at offset 62 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$payment_mode is the payment status\.\)\: Unexpected token "\[", expected type at offset 52 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$product_id contain product id\.\)\: Unexpected token "\[", expected type at offset 127 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$qty contain quantity\.\)\: Unexpected token "\[", expected type at offset 177 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$tax_totals is the tax total of order\.\)\: Unexpected token "\[", expected type at offset 73 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$args of function get_comments expects array\{author_email\?\: string, author_url\?\: string, author__in\?\: array\<int\>, author__not_in\?\: array\<int\>, comment__in\?\: array\<int\>, comment__not_in\?\: array\<int\>, count\?\: bool, date_query\?\: array, \.\.\.\}, array\{user_id\: int, post_id\: numeric\-string, comment__not_in\: array\{numeric\-string\}, status\: ''all'', fields\: ''ids''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$term_id of function get_term_meta expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of method Wallet_System_For_Woocommerce_Common\:\:wps_wsfw_restrict_cashback_amount_user_role_wise\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Undefined variable\: \$send_email_enable$#'
+			identifier: variable.undefined
+			count: 2
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$allow_refund might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$credited_amount in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$flag might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$product_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$send_email_enable in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 2
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Variable \$wps_cashback_receive_amount in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 4
+			path: common/class-wallet-system-for-woocommerce-common.php
+
+		-
+			message: '#^Binary operation "\-\=" between 0\|NAN\|float\<5\.0E\-324, max\>\|string and non\-empty\-string results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: includes/class-wallet-system-ajaxhandler.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/class-wallet-system-ajaxhandler.php
+
+		-
+			message: '#^Parameter \#1 \$postarr of function wp_update_post expects array\{ID\?\: int, post_author\?\: int, post_date\?\: string, post_date_gmt\?\: string, post_content\?\: string, post_content_filtered\?\: string, post_title\?\: string, post_excerpt\?\: string, \.\.\.\}, WP_Post given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-wallet-system-ajaxhandler.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-ajaxhandler.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: includes/class-wallet-system-ajaxhandler.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total_tax\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$order_id \(string\) of function wps_wsfw_credit_user_wallet_balance\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$order_id \(string\) of function wps_wsfw_update_user_wallet_balance\(\) is incompatible with type int\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Function wps_wsfw_credit_user_wallet_balance\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Function wps_wsfw_update_user_wallet_balance\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(WC_Order object \$order is the order object\.\)\: Unexpected token "object", expected variable at offset 77 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$user_id is the current user id\.\)\: Unexpected token "\[", expected type at offset 49 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Parameter \#2 \$item of function is_partial_payment_order_item expects WC_Order_Item_Fee, WC_Order_Item given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-dependency.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<array\{name\: array\|string, value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Cannot unset offset ''wps\-wsfw\-show…'' on non\-empty\-list\<array\{name\: array\<string\>\|string, value\: mixed\}\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Onboarding_Steps\:\:get_instance\(\) has invalid return type Onboarding\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: array\|string, value\: mixed\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$_instance object of onboarding\.\)\: Unexpected token "\$_instance", expected type at offset 74 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$response of function wp_remote_retrieve_response_code expects array\|WP_Error, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$stack of function array_push expects array, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method Wallet_System_For_Woocommerce_Onboarding_Steps\:\:wps_wsfw_handle_form_submission_for_hubspot\(\) expects bool, list\<array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#2 \$post_params of method Wallet_System_For_Woocommerce_Onboarding_Steps\:\:wps_wsfw_hic_post\(\) expects array, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#3 \$headers of method Wallet_System_For_Woocommerce_Onboarding_Steps\:\:wps_wsfw_hic_post\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_script expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_style expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 6
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Static property Wallet_System_For_Woocommerce_Onboarding_Steps\:\:\$wps_wsfw_plugin_name is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$action_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-wallet-system-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-pos-page.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-pos-page.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-pos-page.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce-pos-wallet.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$wsfw_components \(array\) of method Wallet_System_For_Woocommerce\:\:wps_wsfw_plug_generate_html\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Loose comparison using \=\= between 8 and 8 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce\:\:insert_transaction_data_in_table\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce\:\:insert_transaction_data_in_table\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce\:\:wsfw_get_onboard\(\) has invalid return type Wallet_System_For_Woocommerce_Onboard\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce\:\:wsfw_get_onboard\(\) should return Wallet_System_For_Woocommerce_Onboard but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Access to property \$supports on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/wcblocks/class-wc-gateway-wallet-system-payments-blocks-support.php
+
+		-
+			message: '#^Call to method is_available\(\) on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/wcblocks/class-wc-gateway-wallet-system-payments-blocks-support.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/wcblocks/class-wc-gateway-wallet-system-payments-blocks-support.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/wcblocks/class-wc-gateway-wallet-system-payments-blocks-support.php
+
+		-
+			message: '#^Instantiated class Wallet_Credit_Payment_Gateway not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/wcblocks/class-wc-gateway-wallet-system-payments-blocks-support.php
+
+		-
+			message: '#^Property WC_Gateway_Wallet_System_Payments_Blocks_Support\:\:\$gateway has unknown class Wallet_Credit_Payment_Gateway as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/wcblocks/class-wc-gateway-wallet-system-payments-blocks-support.php
+
+		-
+			message: '#^Access to an undefined property WCMp_Gateway_Wps_Wallet\:\:\$commissions\.$#'
+			identifier: property.notFound
+			count: 5
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Access to an undefined property WCMp_Gateway_Wps_Wallet\:\:\$currency\.$#'
+			identifier: property.notFound
+			count: 3
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Access to an undefined property WCMp_Gateway_Wps_Wallet\:\:\$enabled\.$#'
+			identifier: property.notFound
+			count: 2
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Access to an undefined property WCMp_Gateway_Wps_Wallet\:\:\$transaction_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Access to an undefined property WCMp_Gateway_Wps_Wallet\:\:\$transaction_mode\.$#'
+			identifier: property.notFound
+			count: 3
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Access to an undefined property WCMp_Gateway_Wps_Wallet\:\:\$vendor\.$#'
+			identifier: property.notFound
+			count: 3
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Binary operation "\-" between string and int\|string\|false results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Call to an undefined method WCMp_Gateway_Wps_Wallet\:\:record_transaction\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Call to an undefined method WCMp_Gateway_Wps_Wallet\:\:transfer_charge\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Call to static method commission_totals\(\) on an unknown class WCMp_Commission\.$#'
+			identifier: class.notFound
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Function get_wcmp_vendor_settings not found\.$#'
+			identifier: function.notFound
+			count: 7
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Function wcmp_get_vendor_specific_order_charge not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Method WCMp_Gateway_Wps_Wallet\:\:process_payment\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Method WCMp_Gateway_Wps_Wallet\:\:wps_gateway_charge\(\) should return float but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^WCMp_Gateway_Wps_Wallet\:\:validate_request\(\) calls parent\:\:validate_request\(\) but WCMp_Gateway_Wps_Wallet does not extend any class\.$#'
+			identifier: class.noParent
+			count: 1
+			path: marketplace/multivendor-wcmarketplace/class-wcmp-gateway-wps-wallet.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-pos-checkout-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{user_id\: mixed, name\: mixed, email\: mixed, phone\: mixed, balance\: mixed\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-pos-customer-rest-api.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_subtotal\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-pos-receipt-rest-api.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-pos-receipt-rest-api.php
+
+		-
+			message: '#^Binary operation "\+" between string and 0\.01 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-pos-refund-rest-api.php
+
+		-
+			message: '#^Cannot call method get_param\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Cannot call method get_params\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_edit_wallet_balance\(\) should return array but returns WP_Error\|WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_get_permission_check\(\) should return array but returns WP_Error\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_get_permission_check\(\) should return array but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_get_permission_check\(\) should return array but returns true\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_update_item_permissions_check\(\) should return bool but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_user_wallet_balance\(\) should return array but returns WP_Error\|WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_user_wallet_transactions\(\) should return array but returns WP_Error\|WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Rest_Api\:\:wps_wsfw_users\(\) should return array but returns WP_Error\|WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$code of class WP_Error constructor expects int\|string, array given\.$#'
+			identifier: argument.type
+			count: 4
+			path: package/rest-api/class-wallet-system-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: package/rest-api/version1/class-wallet-system-for-woocommerce-api-process.php
+
+		-
+			message: '#^Parameter \#1 \$args of function get_users expects array\{blog_id\?\: int, role\?\: array\<string\>\|string, role__in\?\: array\<string\>, role__not_in\?\: array\<string\>, meta_key\?\: array\<string\>\|string, meta_value\?\: array\<string\>\|string, meta_compare\?\: string, meta_compare_key\?\: string, \.\.\.\}, ''orderby\=id'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/version1/class-wallet-system-for-woocommerce-api-process.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/version1/class-wallet-system-for-woocommerce-api-process.php
+
+		-
+			message: '#^Variable \$data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: package/rest-api/version1/class-wallet-system-for-woocommerce-api-process.php
+
+		-
+			message: '#^Variable \$mail_message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: package/rest-api/version1/class-wallet-system-for-woocommerce-api-process.php
+
+		-
+			message: '#^Variable \$update_wallet might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: package/rest-api/version1/class-wallet-system-for-woocommerce-api-process.php
+
+		-
+			message: '#^Access to property \$description on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$enabled on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$form_fields on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$has_fields on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$icon on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$id on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 3
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$method_description on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$method_title on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$supports on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to property \$title on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Action callback returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Call to method get_option\(\) on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 3
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Call to method get_return_url\(\) on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Call to method get_wallet_payment_description\(\) on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Call to method init_form_fields\(\) on an unknown class Wallet_Credit_Payment_Gateway\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Cannot access property \$payment_method on WC_Order\|WC_Order_Refund\|false\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Constructor of class Wallet_Credit_Payment_Gateway has an unused parameter \$is_block\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Method Wallet_Credit_Payment_Gateway\:\:get_icon\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(WC_Payment_Gateway\)\: Unexpected token "\\n \* ", expected ''\<'' at offset 244 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: public/class-wallet-credit-payment-gateway.php
+
+		-
+			message: '#^Access to an undefined property WC_Cart\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 2
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot call method save\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot call method update_meta_data\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 10
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Public\:\:checkout_review_order_custom_field_block_checkout\(\) with return type void returns string but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Public\:\:wps_wsfwp_show_converted_price\(\) should return float but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Public\:\:wsfw_calculate_cashback_cart\(\) should return int but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Public\:\:wsfw_display_wallet_option_d\(\) invoked with 0 parameters, 2 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Public\:\:wsfw_wallet_cart_total\(\) should return array but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Public\:\:wsfw_woocommerce_before_cart_total_cashback_message\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 5
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Method Wallet_System_For_Woocommerce_Public\:\:wsfw_woocommerce_before_cart_total_cashback_message\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Offset ''comment_field'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$available_gateways are all gateways available\.\)\: Unexpected token "\[", expected type at offset 52 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$cart is the whole cart data\.\)\: Unexpected token "\[", expected type at offset 146 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$cart_total is the current cart total\.\)\: Unexpected token "\[", expected type at offset 89 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$cart_totals_fee_html as cart html\.\)\: Unexpected token "\[", expected type at offset 48 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$fees is the fees applied on checkout\.\)\: Unexpected token "\[", expected type at offset 102 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order is the order object\.\)\: Unexpected token "\[", expected type at offset 50 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order_id is the current order id\.\)\: Unexpected token "\[", expected type at offset 46 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order_id is the id of wallet_shop_order\.\)\: Unexpected token "\[", expected type at offset 52 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$payment_mode payment method\.\)\: Unexpected token "\[", expected type at offset 46 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$product is the product on which free tax will be applied\.\)\: Unexpected token "\[", expected type at offset 121 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$amount of method WC_Order_Item_Fee\:\:set_total\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$amount of method WC_Order_Item_Fee\:\:set_total\(\) expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$amount of method WC_Order_Item_Fee\:\:set_total_tax\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of method Wallet_System_For_Woocommerce_Common\:\:wps_wsfw_restrict_cashback_amount_user_role_wise\(\) expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Order_Item_Fee\:\:set_amount\(\) expects string, float given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Order_Item_Fee\:\:set_amount\(\) expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$args of function wc_price expects array, string given\.$#'
+			identifier: argument.type
+			count: 7
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#5 \$args of function wp_enqueue_script expects array\{in_footer\?\: bool, strategy\?\: ''async''\|''defer'', fetchpriority\?\: ''auto''\|''high''\|''low'', module_dependencies\?\: array\<array\{id\: non\-empty\-string, \.\.\.\}\|non\-empty\-string\>\}\|bool, ''all'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$cart \(WC_Cart\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 3
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$session \(WC_Session\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 2
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 2
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Result of method Wallet_System_For_Woocommerce_Public\:\:checkout_review_order_custom_field_block_checkout\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Undefined variable\: \$send_email_enable$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$cart_total_after_partial_payment might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$current_currency might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$discount_amount might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$is_wallet_partial_payment_block might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$send_email_enable in isset\(\) is never defined\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wallet_amount in isset\(\) always exists and is always null\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wsfw_ref_link_expiry in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wsfw_ref_link_expiry in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wsfw_ref_link_expiry in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_wsfw_wallet_order_auto_process in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-wallet-system-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-kyc-verification.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: public/partials/wallet-system-for-woocommerce-kyc-verification.php
+
+		-
+			message: '#^Variable \$wps_wallet_kyc_status in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-kyc-verification.php
+
+		-
+			message: '#^Variable \$wsfw_enable_wallet_kyc might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-kyc-verification.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-public-display.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-public-display.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 9
+			path: public/partials/wallet-system-for-woocommerce-public-display.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-public-display.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-public-display.php
+
+		-
+			message: '#^Variable \$username might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-public-display.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-referral.php
+
+		-
+			message: '#^Expression "\$pagedata\-\>post_title" on a separate line does not do anything\.$#'
+			identifier: expr.resultUnused
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-referral.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-referral.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-shortcode.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-shortcode.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 8
+			path: public/partials/wallet-system-for-woocommerce-shortcode.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-shortcode.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-shortcode.php
+
+		-
+			message: '#^Variable \$username might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-shortcode.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-coupon.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-coupon.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: public/partials/wallet-system-for-woocommerce-wallet-fund-request.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-wallet-fund-request.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/partials/wallet-system-for-woocommerce-wallet-fund-request.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-wallet-fund-request.php
+
+		-
+			message: '#^Variable \$current_currency might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: public/partials/wallet-system-for-woocommerce-wallet-fund-request.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-fund-request.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 12
+			path: public/partials/wallet-system-for-woocommerce-wallet-fund-request.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-recharge.php
+
+		-
+			message: '#^Variable \$current_currency might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-recharge.php
+
+		-
+			message: '#^Variable \$max_value might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-wallet-recharge.php
+
+		-
+			message: '#^Variable \$min_value might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-wallet-recharge.php
+
+		-
+			message: '#^Variable \$product_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-recharge.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-wallet-recharge.php
+
+		-
+			message: '#^Access to an undefined property WooCommerce\:\:\$payment_gateways\.$#'
+			identifier: property.notFound
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, float given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Parameter \#5 \$args of function wp_enqueue_script expects array\{in_footer\?\: bool, strategy\?\: ''async''\|''defer'', fetchpriority\?\: ''auto''\|''high''\|''low'', module_dependencies\?\: array\<array\{id\: non\-empty\-string, \.\.\.\}\|non\-empty\-string\>\}\|bool, ''all'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Variable \$method might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Variable \$this might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transactions.php
+
+		-
+			message: '#^Variable \$current_currency might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/wallet-system-for-woocommerce-wallet-transfer.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: public/partials/wallet-system-for-woocommerce-wallet-transfer.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/partials/wallet-system-for-woocommerce-wallet-transfer.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: public/partials/wallet-system-for-woocommerce-wallet-withdrawal.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/partials/wallet-system-for-woocommerce-wallet-withdrawal.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/partials/wallet-system-for-woocommerce-wallet-withdrawal.php
+
+		-
+			message: '#^Variable \$current_currency might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/partials/wallet-system-for-woocommerce-wallet-withdrawal.php
+
+		-
+			message: '#^Variable \$user_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: public/partials/wallet-system-for-woocommerce-wallet-withdrawal.php
+
+		-
+			message: '#^Constant WALLET_SYSTEM_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: wallet-system-for-woocommerce.php
+
+		-
+			message: '#^Right side of \|\| is always true\.$#'
+			identifier: booleanOr.rightAlwaysTrue
+			count: 1
+			path: wallet-system-for-woocommerce.php
