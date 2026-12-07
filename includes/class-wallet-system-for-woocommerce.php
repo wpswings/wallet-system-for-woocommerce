@@ -157,6 +157,10 @@ class Wallet_System_For_Woocommerce {
 
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wallet-system-for-woocommerce-dependency.php';
 
+		// Transfer / withdrawal velocity limits and max % of an order payable by wallet.
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wallet-system-for-woocommerce-wallet-limits.php';
+		Wallet_System_For_Woocommerce_Wallet_Limits::instance();
+
 		/**
 		 * The class responsible for handling ajax requests.
 		 */
