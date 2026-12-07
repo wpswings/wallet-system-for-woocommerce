@@ -184,6 +184,10 @@ class Wallet_System_For_Woocommerce {
 			}
 		}
 
+		// Credit expiry ledger + recharge bonus rules.
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wallet-system-for-woocommerce-credit-expiry.php';
+		Wallet_System_For_Woocommerce_Credit_Expiry::instance();
+
 		$this->loader = new Wallet_System_For_Woocommerce_Loader();
 	}
 
@@ -1339,6 +1343,13 @@ class Wallet_System_For_Woocommerce {
 			);
 			$transaction_id = $wpdb->insert_id;
 			if ( $results ) {
+				/**
+				 * A wallet transaction was recorded.
+				 *
+				 * @param int   $transaction_id  transaction row ID.
+				 * @param array $transactiondata data passed in (may carry credit_source / credit_expiry).
+				 */
+				do_action( 'wps_wsfw_wallet_transaction_inserted', $transaction_id, $transactiondata );
 				return $transaction_id;
 			} else {
 				return false;

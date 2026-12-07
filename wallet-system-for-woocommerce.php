@@ -510,7 +510,7 @@ add_action( 'admin_head', 'wps_wsfw_hide_rechargeable_addon_fields' );
  * @return void
  */
 function wps_wsfw_hide_rechargeable_addon_fields() {
-	if ( function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) {
+	if ( function_exists( 'wps_wsfwrpa_get_ledger_table' ) || ( class_exists( 'Wallet_System_For_Woocommerce_Credit_Expiry' ) && Wallet_System_For_Woocommerce_Credit_Expiry::engine_active() ) ) {
 		return;
 	}
 	?>

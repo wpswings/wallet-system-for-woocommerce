@@ -792,6 +792,7 @@ class Wallet_System_For_Woocommerce_Public {
 						'payment_method'   => $payment_method,
 						'transaction_type' => htmlentities( $transaction_type ),
 						'transaction_type_1' => 'credit',
+						'credit_source'      => 'recharge', // Credit expiry / recharge bonus (WPS-8566).
 						'order_id'         => $order_id,
 						'note'             => $transfer_note,
 					);
@@ -2128,6 +2129,7 @@ class Wallet_System_For_Woocommerce_Public {
 				'payment_method'   => 'Sigup',
 				'transaction_type' => htmlentities( $transaction_type ),
 				'transaction_type_1' => 'credit',
+				'credit_source'      => 'signup', // Credit expiry / recharge bonus (WPS-8566).
 				'order_id'         => '',
 				'note'             => '',
 			);
@@ -2202,6 +2204,7 @@ class Wallet_System_For_Woocommerce_Public {
 							'payment_method'   => 'Referral',
 							'transaction_type' => htmlentities( $transaction_type ),
 							'transaction_type_1' => 'credit',
+							'credit_source'      => 'referral', // Credit expiry / recharge bonus (WPS-8566).
 							'order_id'         => '',
 							'note'             => '',
 						);
@@ -2264,6 +2267,7 @@ class Wallet_System_For_Woocommerce_Public {
 							'payment_method'   => 'Multi-level Referral',
 							'transaction_type' => htmlentities( $transaction_type ),
 							'transaction_type_1' => 'credit',
+							'credit_source'      => 'referral', // Credit expiry / recharge bonus (WPS-8566).
 							'order_id'         => '',
 							'note'             => '',
 						);
@@ -2377,6 +2381,7 @@ class Wallet_System_For_Woocommerce_Public {
 					'payment_method'   => 'Site visit',
 					'transaction_type' => htmlentities( $transaction_type ),
 					'transaction_type_1' => 'credit',
+					'credit_source'      => 'daily_visit', // Credit expiry / recharge bonus (WPS-8566).
 					'order_id'         => '',
 					'note'             => '',
 				);

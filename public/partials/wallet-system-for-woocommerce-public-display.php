@@ -889,6 +889,7 @@ function show_message_on_form_submit( $wpg_message, $type = 'error' ) {
 			}
 			?>
 		</p>
+		<?php do_action( 'wps_wsfw_after_wallet_balance', $user_id ); ?>
 		</div>
 		<?php
 		if ( 'on' == $wps_wsfw_enable_cashback ) {

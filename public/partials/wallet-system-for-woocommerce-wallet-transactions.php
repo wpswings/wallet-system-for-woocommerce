@@ -40,7 +40,7 @@ $allowed_html = array(
 					<th><?php esc_html_e( 'Details', 'wallet-system-for-woocommerce' ); ?></th>
 					<th><?php esc_html_e( 'Method', 'wallet-system-for-woocommerce' ); ?></th>
 					<th><?php esc_html_e( 'Date', 'wallet-system-for-woocommerce' ); ?></th>
-					<?php if ( function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) : ?>
+					<?php if ( ( function_exists( 'wps_wsfw_credit_ledger_table' ) && Wallet_System_For_Woocommerce_Credit_Expiry::engine_active() || function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) ) : ?>
 					<th><?php esc_html_e( 'Expiry Date', 'wallet-system-for-woocommerce' ); ?></th>
 					<?php endif; ?>
 				</tr>
@@ -110,16 +110,22 @@ $allowed_html = array(
 							}
 							?>
 							</td>
-							<?php if ( function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) : ?>
+							<?php if ( ( function_exists( 'wps_wsfw_credit_ledger_table' ) && Wallet_System_For_Woocommerce_Credit_Expiry::engine_active() || function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) ) : ?>
 							<td class="wps-expiry-date-cell" data-transaction-id="<?php echo esc_attr( $transaction->id ); ?>">
 								<?php
 								// Get expiry date from ledger table for credit transactions
 								if ( 'credit' === $transaction->transaction_type_1 ) {
-									$ledger_table = wps_wsfwrpa_get_ledger_table();
+									$ledger_table = wps_wsfw_credit_ledger_table();
+
+									// Core ledger: lots point at their transaction row.
+									$expiry_info = null;
+									if ( Wallet_System_For_Woocommerce_Credit_Expiry::core_allowed() ) {
+										// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+										$expiry_info = $wpdb->get_row( $wpdb->prepare( "SELECT CONCAT( expiry_date, ' UTC' ) AS expiry_date, status FROM {$ledger_table} WHERE transaction_id = %d LIMIT 1", $transaction->id ) );
+									}
 
 									// Try to find by order_id first
-									$expiry_info = null;
-									if ( ! empty( $transaction->transaction_id ) && is_numeric( $transaction->transaction_id ) ) {
+									if ( ! $expiry_info && ! empty( $transaction->transaction_id ) && is_numeric( $transaction->transaction_id ) ) {
 										// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 										$expiry_info = $wpdb->get_row(
 											$wpdb->prepare(

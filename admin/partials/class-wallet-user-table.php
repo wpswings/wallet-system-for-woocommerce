@@ -158,6 +158,7 @@ if ( isset( $_POST['import_wallets'] ) && ! empty( $_POST['import_wallets'] ) ) 
 									'payment_method'   => esc_html__( 'Through importing Wallet', 'wallet-system-for-woocommerce' ),
 									'transaction_type' => $transaction_type,
 									'transaction_type_1' => $transaction_type_1,
+									'credit_source'      => 'admin', // Credit expiry / recharge bonus (WPS-8566).
 									'order_id'         => '',
 									'note'             => '',
 
@@ -442,6 +443,7 @@ function confirm_updatewallet_for_all_user( $user_count, $current_page, $update,
 						'payment_method'   => esc_html__( 'Manually By Admin', 'wallet-system-for-woocommerce' ),
 						'transaction_type' => $transaction_type,
 						'transaction_type_1' => $transaction_type_1,
+						'credit_source'      => 'admin', // Credit expiry / recharge bonus (WPS-8566).
 						'order_id'         => '',
 						'note'             => '',
 
@@ -706,6 +708,7 @@ function confirm_updatewallet_for_all_user( $user_count, $current_page, $update,
 							'payment_method'   => esc_html__( 'Manually By Admin', 'wallet-system-for-woocommerce' ),
 							'transaction_type' => $transaction_type,
 							'transaction_type_1' => $transaction_type_1,
+							'credit_source'      => 'admin', // Credit expiry / recharge bonus (WPS-8566).
 							'order_id'         => '',
 							'note'             => '',
 						);
@@ -792,7 +795,7 @@ if ( isset( $_POST['update_wallet'] ) && ! empty( $_POST['update_wallet'] ) ) {
 
 					// Calculate expiry date if applicable
 					$expiry_date = null;
-					if ( 'none' !== $expiry_period ) {
+					if ( ! in_array( $expiry_period, array( 'none', 'default' ), true ) ) {
 						if ( function_exists( 'wps_wsfwrpa_calculate_expiry_date' ) ) {
 							// Use rechargeable addon function if available
 							$expiry_date = wps_wsfwrpa_calculate_expiry_date( $expiry_period, $custom_expiry_days );
@@ -815,6 +818,21 @@ if ( isset( $_POST['update_wallet'] ) && ! empty( $_POST['update_wallet'] ) ) {
 									break;
 							}
 						}
+					}
+
+					// Core credit ledger (WPS-8566): pass the admin's choice on with the transaction.
+					$wps_wsfw_core_expiry = array();
+					if ( class_exists( 'Wallet_System_For_Woocommerce_Credit_Expiry' ) && Wallet_System_For_Woocommerce_Credit_Expiry::engine_active() ) {
+						if ( 'none' === $expiry_period ) {
+							$wps_wsfw_core_expiry = array( 'credit_expiry' => 'none' );
+						} elseif ( $expiry_date ) {
+							$wps_wsfw_core_expiry = array(
+								'credit_expiry'          => $expiry_date,
+								'credit_expiring_amount' => ( 'yes' === $contains_bonus && $bonus_amount > 0 ) ? min( $bonus_amount, floatval( $updated_amount ) ) : floatval( $updated_amount ),
+							);
+							$transaction_type    .= ' (' . __( 'Expires:', 'wallet-system-for-woocommerce' ) . ' ' . date_i18n( get_option( 'date_format' ), strtotime( $expiry_date ) ) . ')';
+						}
+						$expiry_date = null; // Not the addon's ledger.
 					}
 
 					// Store expiry and bonus info if rechargeable addon is active
@@ -951,10 +969,14 @@ if ( isset( $_POST['update_wallet'] ) && ! empty( $_POST['update_wallet'] ) ) {
 					'payment_method'   => esc_html__( 'Manually By Admin', 'wallet-system-for-woocommerce' ),
 					'transaction_type' => $transaction_type,
 					'transaction_type_1' => $transaction_type_1,
+					'credit_source'      => 'admin', // Credit expiry / recharge bonus (WPS-8566).
 					'order_id'         => '',
 					'note'             => '',
 
 				);
+				if ( ! empty( $wps_wsfw_core_expiry ) && 'credit' === $transaction_type_1 ) {
+					$transaction_data = array_merge( $transaction_data, $wps_wsfw_core_expiry );
+				}
 
 				$result = $wallet_payment_gateway->insert_transaction_data_in_table( $transaction_data );
 				if ( $result ) {
@@ -1351,6 +1373,9 @@ class Wallet_User_Table extends WP_List_Table {
 						<?php esc_html_e( 'Credit Expiration:', 'wallet-system-for-woocommerce' ); ?>
 					</label>
 					<select name="wps_wallet_expiry_period" id="wps_wallet_expiry_period" class="wps_wallet-edit-popup-select-field">
+						<?php if ( class_exists( 'Wallet_System_For_Woocommerce_Credit_Expiry' ) && Wallet_System_For_Woocommerce_Credit_Expiry::engine_active() ) : ?>
+							<option value="default" selected="selected"><?php echo esc_html( Wallet_System_For_Woocommerce_Credit_Expiry::default_label( 'admin' ) ); ?></option>
+						<?php endif; ?>
 						<option value="none"><?php esc_html_e( 'No Expiration', 'wallet-system-for-woocommerce' ); ?></option>
 						<option value="1_month"><?php esc_html_e( '1 Month', 'wallet-system-for-woocommerce' ); ?></option>
 						<option value="3_months"><?php esc_html_e( '3 Months', 'wallet-system-for-woocommerce' ); ?></option>

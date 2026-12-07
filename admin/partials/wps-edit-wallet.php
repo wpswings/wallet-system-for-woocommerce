@@ -124,6 +124,7 @@ if ( isset( $_POST['update_wallet'] ) && ! empty( $_POST['update_wallet'] ) ) {
 				'payment_method'   => esc_html__( 'Manually By Admin', 'wallet-system-for-woocommerce' ),
 				'transaction_type' => $transaction_type,
 				'transaction_type_1' => $wallet_action,
+				'credit_source'      => 'admin', // Credit expiry / recharge bonus (WPS-8566).
 				'order_id'         => '',
 				'note'             => '',
 
