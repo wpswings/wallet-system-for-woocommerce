@@ -330,6 +330,15 @@ class Wallet_System_For_Woocommerce_Common {
 						if ( 'cartwise' === $wps_wsfw_cashback_rule ) {
 							if ( $order_total > 0 ) {
 								$cashback_amount_order = $this->wsfw_get_calculated_cashback_amount( $order_total, $product_id, 1 );
+								/**
+								 * Filter the cashback credited for an order (cart-wise rule).
+								 *
+								 * @since 2.8.3
+								 * @param float    $cashback_amount_order cashback amount.
+								 * @param WC_Order $order                 order.
+								 * @param string   $rule                  cashback rule (cartwise|catwise).
+								 */
+								$cashback_amount_order = (float) apply_filters( 'wps_wsfw_order_cashback_amount', $cashback_amount_order, $order, 'cartwise' );
 								if ( $cashback_amount_order > 0 ) {
 									$credited_amount     = apply_filters( 'wps_wsfw_convert_to_base_price', $cashback_amount_order );
 									$walletamount       += $credited_amount;
@@ -420,7 +429,12 @@ class Wallet_System_For_Woocommerce_Common {
 								} else {
 									$credited_amount = $credited_amount;
 								}
+							}
 
+							/** This filter is documented in the cart-wise branch above. */
+							$credited_amount = (float) apply_filters( 'wps_wsfw_order_cashback_amount', $updated ? (float) $credited_amount : 0, $order, 'catwise' );
+
+							if ( $credited_amount > 0 ) {
 								$walletamount         += $credited_amount;
 								$cashback_amount_order = $credited_amount;
 								$wps_wallet_cashback_bal += $credited_amount;
