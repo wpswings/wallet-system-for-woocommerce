@@ -102,6 +102,7 @@ $wallet_bal = apply_filters( 'wps_wsfw_show_converted_price', $wallet_bal );
 			if ( ! empty( $show_additional_form_content ) ) {
 				echo wp_kses_post( $show_additional_form_content ); // phpcs:ignore
 			}
+			do_action( 'wps_wsfw_wallet_action_form_fields', 'transfer', $user_id ); // Extra fields before submit, e.g. wallet PIN / OTP.
 			?>
 			<p class="wps-wallet-field-container form-row">
 				<input type="hidden" name="current_user_id" value="<?php echo esc_attr( $user_id ); ?>">
