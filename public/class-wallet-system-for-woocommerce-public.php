@@ -1664,7 +1664,8 @@ class Wallet_System_For_Woocommerce_Public {
 		$update                  = false;
 
 		if ( empty( $wsfw_cashbak_amount ) ) {
-			return;
+			// No base cashback amount: other rules (e.g. cashback tiers) may still apply.
+			return apply_filters( 'wps_wsfw_wallet_form_cart_cashback_amount', 0 );
 		}
 
 		if ( 'catwise' === $wps_wsfw_cashback_rule ) {
