@@ -420,13 +420,16 @@ class Wallet_System_For_Woocommerce_Public {
 			if ( 'on' != $wsfw_wallet_partial_payment_method_enable ) {
 				return;
 			}
+			if ( ! Wallet_System_For_Woocommerce_Payment_Exclusion::partial_payment_allowed() ) {
+				return;
+			}
 
 			$wallet_amount = get_user_meta( $user_id, 'wps_wallet', true );
 			$wallet_amount = empty( $wallet_amount ) ? 0 : $wallet_amount;
 
 			$wallet_amount = apply_filters( 'wps_wsfw_show_converted_price', $wallet_amount );
 			if ( isset( $wallet_amount ) && $wallet_amount > 0 ) {
-				if ( $wallet_amount < $wps_cart_total || $this->is_enable_wallet_partial_payment() ) {
+				if ( $wallet_amount < $wps_cart_total || $this->is_enable_wallet_partial_payment() || Wallet_System_For_Woocommerce_Payment_Exclusion::instance()->cart_has_excluded() ) {
 
 					if ( ! WC()->session->__isset( 'recharge_amount' ) ) {
 						$is_checked_data = $this->is_enable_wallet_partial_payment();
@@ -517,13 +520,16 @@ class Wallet_System_For_Woocommerce_Public {
 			if ( 'on' != $wsfw_wallet_partial_payment_method_enable ) {
 				return;
 			}
+			if ( ! Wallet_System_For_Woocommerce_Payment_Exclusion::partial_payment_allowed() ) {
+				return;
+			}
 			$wallet_amount = get_user_meta( $user_id, 'wps_wallet', true );
 			$wallet_amount = empty( $wallet_amount ) ? 0 : $wallet_amount;
 
 			$wallet_amount = apply_filters( 'wps_wsfw_show_converted_price', $wallet_amount );
 			if ( isset( $wallet_amount ) && $wallet_amount > 0 ) {
 
-				if ( intval( $wallet_amount ) <= intval( $wps_cart_total ) || $this->is_enable_wallet_partial_payment() ) {
+				if ( intval( $wallet_amount ) <= intval( $wps_cart_total ) || $this->is_enable_wallet_partial_payment() || Wallet_System_For_Woocommerce_Payment_Exclusion::instance()->cart_has_excluded() ) {
 
 					if ( ! WC()->session->__isset( 'recharge_amount' ) ) {
 
@@ -969,6 +975,13 @@ class Wallet_System_For_Woocommerce_Public {
 				$walletamount = apply_filters( 'wps_wsfw_show_converted_price', $walletamount );
 				// Never let the applied discount exceed the customer's real, database-backed wallet balance.
 				$discount = min( $discount, max( 0, (float) $walletamount ) );
+				// Excluded products / categories limit how much the wallet may cover.
+				$allowed = Wallet_System_For_Woocommerce_Payment_Exclusion::clamp_partial_amount( $discount, WC()->cart );
+				if ( $allowed < $discount ) {
+					$discount = $allowed;
+					WC()->session->set( 'custom_fee', $discount );
+					WC()->session->set( 'is_wallet_partial_payment_block', $discount );
+				}
 			} else {
 				$discount = 0;
 			}

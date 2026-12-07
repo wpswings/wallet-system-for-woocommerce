@@ -162,6 +162,8 @@ class Wallet_System_For_Woocommerce {
 		 */
 
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wallet-system-ajaxhandler.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wallet-system-for-woocommerce-payment-exclusion.php';
+		Wallet_System_For_Woocommerce_Payment_Exclusion::instance();
 		require_once plugin_dir_path( __DIR__ ) . 'package/rest-api/class-wallet-system-for-woocommerce-rest-api.php';
 
 		/**
