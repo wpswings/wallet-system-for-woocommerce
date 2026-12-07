@@ -1881,6 +1881,9 @@ class Wallet_System_For_Woocommerce_Admin {
 									if ( 'wps_wsfw_wallet_order_auto_process' == $wsfw_genaral_setting['id'] || 'wps_wsfw_multiselect_wallet_recharge_restrict' == $wsfw_genaral_setting['id'] ) {
 
 										update_option( $wsfw_genaral_setting['id'], map_deep( wp_unslash( $_POST[ $wsfw_genaral_setting['id'] ] ), 'sanitize_text_field' ) );
+									} elseif ( in_array( $wsfw_genaral_setting['id'], array( 'wsfw_wallet_exclude_products', 'wsfw_wallet_exclude_categories' ), true ) ) {
+
+										update_option( $wsfw_genaral_setting['id'], Wallet_System_For_Woocommerce_Payment_Exclusion::sanitize_id_list( wp_unslash( $_POST[ $wsfw_genaral_setting['id'] ] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- absint'd.
 									} else {
 										update_option( $wsfw_genaral_setting['id'], sanitize_text_field( wp_unslash( $_POST[ $wsfw_genaral_setting['id'] ] ) ) );
 									}
