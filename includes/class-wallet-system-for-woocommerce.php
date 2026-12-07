@@ -170,6 +170,10 @@ class Wallet_System_For_Woocommerce {
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'common/class-wallet-system-for-woocommerce-common.php';
 
+		// Admin audit log for wallet changes.
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wallet-system-for-woocommerce-audit-log.php';
+		Wallet_System_For_Woocommerce_Audit_Log::instance();
+
 		$enable = get_option( 'wps_wsfw_enable', '' );
 		if ( isset( $enable ) && 'on' === $enable ) {
 
