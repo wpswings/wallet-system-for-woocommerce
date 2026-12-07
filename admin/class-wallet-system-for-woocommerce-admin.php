@@ -2109,6 +2109,7 @@ class Wallet_System_For_Woocommerce_Admin {
 						'payment_method'   => $payment_method,
 						'transaction_type' => htmlentities( $transaction_type ),
 						'transaction_type_1' => 'credit',
+						'credit_source'      => 'recharge', // Credit expiry / recharge bonus (WPS-8566).
 						'order_id'         => $order_id,
 						'note'             => $transfer_note,
 					);
