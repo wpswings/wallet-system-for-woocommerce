@@ -429,7 +429,7 @@ class Wallet_System_For_Woocommerce_Public {
 
 			$wallet_amount = apply_filters( 'wps_wsfw_show_converted_price', $wallet_amount );
 			if ( isset( $wallet_amount ) && $wallet_amount > 0 ) {
-				if ( $wallet_amount < $wps_cart_total || $this->is_enable_wallet_partial_payment() || Wallet_System_For_Woocommerce_Payment_Exclusion::instance()->cart_has_excluded() ) {
+				if ( $wallet_amount < $wps_cart_total || $this->is_enable_wallet_partial_payment() || Wallet_System_For_Woocommerce_Payment_Exclusion::instance()->cart_has_excluded() || Wallet_System_For_Woocommerce_Wallet_Limits::gateway_withheld() ) {
 
 					if ( ! WC()->session->__isset( 'recharge_amount' ) ) {
 						$is_checked_data = $this->is_enable_wallet_partial_payment();
@@ -529,7 +529,7 @@ class Wallet_System_For_Woocommerce_Public {
 			$wallet_amount = apply_filters( 'wps_wsfw_show_converted_price', $wallet_amount );
 			if ( isset( $wallet_amount ) && $wallet_amount > 0 ) {
 
-				if ( intval( $wallet_amount ) <= intval( $wps_cart_total ) || $this->is_enable_wallet_partial_payment() || Wallet_System_For_Woocommerce_Payment_Exclusion::instance()->cart_has_excluded() ) {
+				if ( intval( $wallet_amount ) <= intval( $wps_cart_total ) || $this->is_enable_wallet_partial_payment() || Wallet_System_For_Woocommerce_Payment_Exclusion::instance()->cart_has_excluded() || Wallet_System_For_Woocommerce_Wallet_Limits::gateway_withheld() ) {
 
 					if ( ! WC()->session->__isset( 'recharge_amount' ) ) {
 

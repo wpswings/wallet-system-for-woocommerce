@@ -361,6 +361,15 @@ function wps_wsfw_wallet_payment_gateway_init() {
 		public function process_payment( $order_id ) {
 
 			$order       = wc_get_order( $order_id );
+			// Server-side rules (e.g. max % of an order payable by wallet) may refuse full wallet payment.
+			$payment_error = (string) apply_filters( 'wps_wsfw_wallet_gateway_payment_error', '', $order );
+			if ( '' !== $payment_error ) {
+				wc_add_notice( $payment_error, 'error' );
+				return array(
+					'result'   => 'failure',
+					'redirect' => '',
+				);
+			}
 			$payment_method = $order->payment_method;
 			if ( 'wps_wcb_wallet_payment_gateway' === $payment_method ) {
 				$payment_method = esc_html__( 'Wallet Payment', 'wallet-system-for-woocommerce' );

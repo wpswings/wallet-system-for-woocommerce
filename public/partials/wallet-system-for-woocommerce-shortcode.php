@@ -32,10 +32,11 @@ if ( ! function_exists( 'wps_wsfw_get_wallet_action_restriction' ) ) {
 	 * the forms, so every request handler has to repeat these checks before acting.
 	 *
 	 * @param int    $user_id user id.
-	 * @param string $action  action key: topup, transfer, withdrawal, coupon or fund_request.
+	 * @param string     $action  action key: topup, transfer, withdrawal, coupon or fund_request.
+	 * @param float|null $amount  amount in base currency, to check transfer / withdrawal limits.
 	 * @return string error message, empty when the action is allowed.
 	 */
-	function wps_wsfw_get_wallet_action_restriction( $user_id, $action ) {
+	function wps_wsfw_get_wallet_action_restriction( $user_id, $action, $amount = null ) {
 		if ( empty( $user_id ) ) {
 			return __( 'Please log in to use your wallet.', 'wallet-system-for-woocommerce' );
 		}
@@ -50,6 +51,9 @@ if ( ! function_exists( 'wps_wsfw_get_wallet_action_restriction' ) ) {
 		);
 		if ( isset( $kyc_options[ $action ] ) && 'on' === get_option( $kyc_options[ $action ] ) && 'on' === get_option( 'wsfw_enable_wallet_kyc' ) && 'approved' !== get_user_meta( $user_id, 'key_verification_status', true ) ) {
 			return __( 'You must complete KYC verification to use this wallet feature.', 'wallet-system-for-woocommerce' );
+		}
+		if ( null !== $amount && is_numeric( $amount ) && class_exists( 'Wallet_System_For_Woocommerce_Wallet_Limits' ) ) {
+			return Wallet_System_For_Woocommerce_Wallet_Limits::instance()->check( $user_id, $action, (float) $amount );
 		}
 		return '';
 	}
@@ -210,7 +214,7 @@ if ( wp_verify_nonce( $nonce, 'wps_wsfw_wallet_account_action' ) ) {
 			show_message_on_form_submit( 'Email Id does not exist. ' . $invitation_link, 'woocommerce-error' );
 			$update = false;
 		}
-		$restriction  = wps_wsfw_get_wallet_action_restriction( $user_id, 'transfer' );
+		$restriction  = wps_wsfw_get_wallet_action_restriction( $user_id, 'transfer', $wallet_transfer_amount );
 		$transfer_min = 0;
 		$transfer_max = 0;
 		if ( apply_filters( 'wps_wsfwp_pro_plugin_check', false ) && 'on' === get_option( 'wps_wsfwp_wallet_transfer_restriction_enable' ) ) {
@@ -340,6 +344,7 @@ if ( wp_verify_nonce( $nonce, 'wps_wsfw_wallet_account_action' ) ) {
 					);
 
 					$result = $wallet_payment_gateway->insert_transaction_data_in_table( $transaction_data );
+					Wallet_System_For_Woocommerce_Wallet_Limits::record_transfer( $user_id, (float) $wallet_transfer_amount );
 					show_message_on_form_submit( esc_html__( 'Amount is transferred successfully', 'wallet-system-for-woocommerce' ), 'woocommerce-message' );
 
 				} else {
@@ -369,7 +374,7 @@ if ( wp_verify_nonce( $nonce, 'wps_wsfw_wallet_account_action' ) ) {
 			$withdrawal_min = (float) get_option( 'wsfwp_min_wallet_withdrawal_amount' );
 			$withdrawal_max = (float) get_option( 'wsfwp_max_wallet_withdrawal_amount' );
 		}
-		$restriction = $user ? wps_wsfw_get_wallet_action_restriction( $user_id, 'withdrawal' ) : '';
+		$restriction = $user ? wps_wsfw_get_wallet_action_restriction( $user_id, 'withdrawal', $withdrawal_amount ) : '';
 
 		if ( ! $user || ( ! empty( $_POST['wallet_user_id'] ) && absint( wp_unslash( $_POST['wallet_user_id'] ) ) !== $user_id ) ) {
 			show_message_on_form_submit( esc_html__( 'You are not allowed to request a withdrawal for this wallet.', 'wallet-system-for-woocommerce' ), 'woocommerce-error' );
