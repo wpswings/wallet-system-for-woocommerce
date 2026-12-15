@@ -148,6 +148,10 @@ class Wallet_System_For_Woocommerce {
 			if ( class_exists( 'Wallet_System_For_Woocommerce_Onboarding_Steps' ) ) {
 				$wsfw_onboard_steps = new Wallet_System_For_Woocommerce_Onboarding_Steps();
 			}
+
+			// Multi-step setup wizard for the basic wallet configuration.
+			require_once plugin_dir_path( __DIR__ ) . 'includes/class-wallet-system-for-woocommerce-setup-wizard.php';
+			Wallet_System_For_Woocommerce_Setup_Wizard::instance();
 		} else {
 
 			// The class responsible for defining all actions that occur in the public-facing side of the site.
