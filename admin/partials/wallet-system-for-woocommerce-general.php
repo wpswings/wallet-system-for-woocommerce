@@ -48,6 +48,9 @@ $wsfw_general_group_order_payment = wsfw_general_extract_group(
 		'wsfw_wallet_payment_checkout_field_checkout',
 		'wsfw_wallet_partial_payment_method_enabled',
 		'wsfw_wallet_partial_payment_method_options',
+		'wsfw_wallet_exclude_products',
+		'wsfw_wallet_exclude_categories',
+		'wsfw_wallet_exclude_mode',
 	)
 );
 

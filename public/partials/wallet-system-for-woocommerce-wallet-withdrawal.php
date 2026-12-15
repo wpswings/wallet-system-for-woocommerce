@@ -168,6 +168,7 @@ $wps_wsfwp_wallet_withdrawal_paypal_enable = get_option( 'wps_wsfwp_wallet_withd
 				}
 				?>
 				</p>
+				<?php do_action( 'wps_wsfw_wallet_action_form_fields', 'withdrawal', $user_id ); // Extra fields before submit, e.g. wallet PIN / OTP. ?>
 				<p class="wps-wallet-field-container form-row">
 					<input type="hidden" name="wallet_user_id" value="<?php echo esc_attr( $user_id ); ?>">
 					<input type="submit" class="wps-btn__filled button" id="wps_withdrawal_request" name="wps_withdrawal_request" value="<?php esc_html_e( 'Request For Withdrawal', 'wallet-system-for-woocommerce' ); ?>" >

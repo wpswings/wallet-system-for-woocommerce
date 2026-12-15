@@ -63,6 +63,15 @@ class Wallet_System_AjaxHandler {
 				$message['message'] = esc_html__( 'Please enter amount greater than 0', 'wallet-system-for-woocommerce' );
 				wp_send_json( $message );
 			}
+			$max_allowed = Wallet_System_For_Woocommerce_Payment_Exclusion::clamp_partial_amount( $amount, WC()->cart );
+			if ( $max_allowed < (float) $amount ) {
+				$message['status']  = false;
+				$message['message'] = $max_allowed > 0
+					/* translators: %s: amount */
+					? sprintf( esc_html__( 'Some items in your cart can not be paid with the wallet. You can use up to %s from your wallet.', 'wallet-system-for-woocommerce' ), wp_strip_all_tags( wc_price( $max_allowed ) ) )
+					: esc_html__( 'Wallet payment is not available for the items in your cart.', 'wallet-system-for-woocommerce' );
+				wp_send_json( $message );
+			}
 			if ( $wallet_amount >= $amount ) {
 				$wallet_amount     -= $amount;
 				$total_amount = WC()->cart->get_total( 'edit' );
@@ -107,6 +116,7 @@ class Wallet_System_AjaxHandler {
 			$actual_wallet_balance = (float) get_user_meta( $user_id, 'wps_wallet', true );
 			$actual_wallet_balance = (float) apply_filters( 'wps_wsfw_show_converted_price', $actual_wallet_balance );
 			$wallet_amount         = min( $wallet_amount, max( 0, $actual_wallet_balance ) );
+			$wallet_amount         = Wallet_System_For_Woocommerce_Payment_Exclusion::clamp_partial_amount( $wallet_amount, WC()->cart );
 
 			if ( ! empty( $wallet_amount ) ) {
 				$message['status']  = true;
