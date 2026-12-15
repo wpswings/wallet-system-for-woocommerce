@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $wsfw_wps_wsfw_obj;
 
-// Check if rechargeable addon is active
-if ( ! function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) {
+// Core ledger (or the Rechargeable Products Addon's until its credits are imported).
+if ( ! function_exists( 'wps_wsfw_credit_ledger_table' ) || '' === wps_wsfw_credit_ledger_table() ) {
 	?>
 	<div class="notice notice-warning">
 		<p><?php esc_html_e( 'Rechargeable Products Addon is required to view wallet credits with expiry data.', 'wallet-system-for-woocommerce' ); ?></p>
@@ -79,7 +79,7 @@ if ( ! function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) {
 		 */
 		public function get_total_records() {
 			global $wpdb;
-			$table = wps_wsfwrpa_get_ledger_table();
+			$table = wps_wsfw_credit_ledger_table();
 
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			$count = $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
@@ -133,10 +133,14 @@ if ( ! function_exists( 'wps_wsfwrpa_get_ledger_table' ) ) {
 		 */
 		public function table_data( $current_page, $per_page ) {
 			global $wpdb;
-			$table = wps_wsfwrpa_get_ledger_table();
+			$table = wps_wsfw_credit_ledger_table();
 
-			$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) ) : 'id';
-			$order   = isset( $_REQUEST['order'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['order'] ) ) : 'DESC';
+			$orderby = isset( $_REQUEST['orderby'] ) ? sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ) : 'id';
+			$order   = isset( $_REQUEST['order'] ) && 'asc' === strtolower( sanitize_text_field( wp_unslash( $_REQUEST['order'] ) ) ) ? 'ASC' : 'DESC';
+			// Only real columns can be sorted on (the value goes into the SQL).
+			if ( ! in_array( $orderby, array( 'id', 'user_id', 'amount', 'deduct_amount', 'credited_date', 'expiry_date', 'status', 'order_id' ), true ) ) {
+				$orderby = 'id';
+			}
 
 			$offset = ( $current_page - 1 ) * $per_page;
 
