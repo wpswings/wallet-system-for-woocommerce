@@ -98,6 +98,8 @@ if ( $activated ) {
 		Wallet_System_For_Woocommerce_Activator::wallet_system_for_woocommerce_activate( $network_wide );
 		require_once plugin_dir_path( __FILE__ ) . 'includes/class-wallet-system-for-woocommerce-pos-activator.php';
 		Wallet_System_For_Woocommerce_Pos_Activator::maybe_upgrade();
+		require_once plugin_dir_path( __FILE__ ) . 'includes/class-wallet-system-for-woocommerce-setup-wizard.php';
+		Wallet_System_For_Woocommerce_Setup_Wizard::on_activation();
 		$wps_wsfw_active_plugin = get_option( 'wps_all_plugins_active', false );
 		if ( is_array( $wps_wsfw_active_plugin ) && ! empty( $wps_wsfw_active_plugin ) ) {
 			$wps_wsfw_active_plugin['wallet-system-for-woocommerce'] = array(
@@ -326,6 +328,7 @@ if ( $activated ) {
 
 		$my_link = array(
 			'<a href="' . admin_url( 'admin.php?page=wallet_system_for_woocommerce_menu' ) . '">' . __( 'Settings', 'wallet-system-for-woocommerce' ) . '</a>',
+			'<a href="' . esc_url( admin_url( 'admin.php?page=wps-wsfw-setup-wizard' ) ) . '">' . __( 'Setup wizard', 'wallet-system-for-woocommerce' ) . '</a>',
 		);
 		return array_merge( $my_link, $links );
 	}
