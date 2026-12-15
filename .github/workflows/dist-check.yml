@@ -1,0 +1,43 @@
+name: Release Contents Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  dist-contents:
+    name: No dev files in the release zip
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: List shipped files (git files minus .distignore)
+        run: |
+          # Match in an empty repo so only .distignore applies (not this repo's .gitignore files).
+          T=$(mktemp -d) && git init -q "$T" && cp .distignore "$T/.git/info/exclude"
+          git ls-files | git -C "$T" check-ignore --no-index --stdin --verbose --non-matching \
+            | awk -F'\t' '$1 == "::" { print $2 }' > shipped.txt
+          echo "Files shipped: $(wc -l < shipped.txt)"
+
+      - name: Only the known entry files may sit in the plugin root
+        run: |
+          ALLOWED='^(index\.php|uninstall\.php|wallet-system-for-woocommerce\.php|README\.txt|readme\.txt|LICENSE\.txt|wpml-config\.xml)$'
+          BAD=$(grep -v '/' shipped.txt | grep -Ev "$ALLOWED" || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::Unexpected files in the plugin root would ship in the release zip. Remove them or add them to .distignore:"
+            echo "$BAD"
+            exit 1
+          fi
+
+      - name: Dev sources and manifests stay out
+        run: |
+          BAD=$(grep -E '^(src/|node_modules/|vendor/|\.github/|pos-app/src/)|(^|/)(package(-lock)?\.json|composer\.(json|lock))$' shipped.txt | grep -v '^package/' || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::Dev files would ship in the release zip:"
+            echo "$BAD"
+            exit 1
+          fi

@@ -1,0 +1,45 @@
+# Files and folders kept out of the release zip (wp dist-archive, deploy actions).
+# Gitignore syntax. A leading "/" anchors the rule to the plugin root: runtime assets
+# are still loaded from admin/src, public/src, common/src, build/ and pos-app/dist.
+
+# VCS, CI and editor files.
+/.git
+/.github
+/.gitignore
+/.gitattributes
+/.distignore
+/.vscode
+/.idea
+/.history
+.DS_Store
+Thumbs.db
+
+# Build tooling and dependency manifests.
+/node_modules
+/vendor
+/package.json
+/package-lock.json
+/composer.json
+/composer.lock
+/wp-composer.json
+/phpcs.xml
+/phpcs.xml.dist
+/phpunit.xml
+/phpunit.xml.dist
+/tests
+
+# Block editor source (compiled into /build).
+/src
+
+# POS app source (only /pos-app/dist is loaded).
+/pos-app/src
+/pos-app/index.html
+/pos-app/vite.config.js
+/pos-app/README.md
+/pos-app/.gitignore
+
+# Developer notes and stray snippets. Only readme.txt and LICENSE.txt ship.
+/*.md
+/*_CODE*.php
+*.log
+*.zip
