@@ -212,7 +212,14 @@ class Wallet_System_For_Woocommerce_Setup_Wizard {
 		$errors = $this->save_step( $step, $data );
 
 		if ( $errors ) {
-			set_transient( $this->errors_key(), array( 'errors' => $errors, 'data' => $data ), 120 );
+			set_transient(
+				$this->errors_key(),
+				array(
+					'errors' => $errors,
+					'data'   => $data,
+				),
+				120
+			);
 			wp_safe_redirect( self::url( $step ) );
 			exit;
 		}
@@ -416,32 +423,32 @@ class Wallet_System_For_Woocommerce_Setup_Wizard {
 		$limit = function ( $key ) use ( $limits ) {
 			return isset( $limits[ $key ] ) ? (string) $limits[ $key ] : '';
 		};
-		$on = function ( $option ) {
+		$on    = function ( $option ) {
 			return 'on' === get_option( $option ) ? 'on' : '';
 		};
 
 		return array(
-			'enable'                     => $on( 'wps_wsfw_enable' ),
-			'recharge'                   => $on( 'wsfw_enable_wallet_recharge' ),
-			'partial'                    => $on( 'wsfw_wallet_partial_payment_method_enabled' ),
-			'partial_mode'               => 'total_pay' === get_option( 'wsfw_wallet_partial_payment_method_options', 'manual_pay' ) ? 'total_pay' : 'manual_pay',
-			'refund'                     => $on( 'wsfw_wallet_payment_refund_order_payment' ),
-			'kyc'                        => $on( 'wsfw_enable_wallet_kyc' ),
-			'limits'                     => $enable,
-			'limit_transfer_per_txn'     => $limit( 'transfer_per_txn' ),
-			'limit_transfer_daily'       => $limit( 'transfer_daily' ),
-			'limit_withdrawal_daily'     => $limit( 'withdrawal_daily' ),
-			'limit_max_order_percent'    => $limit( 'max_order_percent' ),
-			'withdrawal_email'           => (string) get_option( 'wsfwp_withdrawal_admin_withdrawal_request_email', '' ),
-			'cashback'                   => $on( 'wps_wsfw_enable_cashback' ),
-			'cashback_type'              => 'fixed' === get_option( 'wps_wsfw_cashback_type', 'percent' ) ? 'fixed' : 'percent',
-			'cashback_amount'            => (string) get_option( 'wps_wsfw_cashback_amount', '' ),
-			'cashback_min_cart'          => (string) get_option( 'wps_wsfw_cart_amount_min', '' ),
-			'cashback_max'               => (string) get_option( 'wps_wsfw_cashback_amount_max', '' ),
-			'signup'                     => $on( 'wps_wsfw_wallet_action_registration_enable' ),
-			'signup_amount'              => (string) get_option( 'wps_wsfw_wallet_action_registration_amount', '' ),
-			'daily'                      => $on( 'wps_wsfw_wallet_action_daily_enable' ),
-			'daily_amount'               => (string) get_option( 'wps_wsfw_wallet_action_daily_amount', '' ),
+			'enable'                  => $on( 'wps_wsfw_enable' ),
+			'recharge'                => $on( 'wsfw_enable_wallet_recharge' ),
+			'partial'                 => $on( 'wsfw_wallet_partial_payment_method_enabled' ),
+			'partial_mode'            => 'total_pay' === get_option( 'wsfw_wallet_partial_payment_method_options', 'manual_pay' ) ? 'total_pay' : 'manual_pay',
+			'refund'                  => $on( 'wsfw_wallet_payment_refund_order_payment' ),
+			'kyc'                     => $on( 'wsfw_enable_wallet_kyc' ),
+			'limits'                  => $enable,
+			'limit_transfer_per_txn'  => $limit( 'transfer_per_txn' ),
+			'limit_transfer_daily'    => $limit( 'transfer_daily' ),
+			'limit_withdrawal_daily'  => $limit( 'withdrawal_daily' ),
+			'limit_max_order_percent' => $limit( 'max_order_percent' ),
+			'withdrawal_email'        => (string) get_option( 'wsfwp_withdrawal_admin_withdrawal_request_email', '' ),
+			'cashback'                => $on( 'wps_wsfw_enable_cashback' ),
+			'cashback_type'           => 'fixed' === get_option( 'wps_wsfw_cashback_type', 'percent' ) ? 'fixed' : 'percent',
+			'cashback_amount'         => (string) get_option( 'wps_wsfw_cashback_amount', '' ),
+			'cashback_min_cart'       => (string) get_option( 'wps_wsfw_cart_amount_min', '' ),
+			'cashback_max'            => (string) get_option( 'wps_wsfw_cashback_amount_max', '' ),
+			'signup'                  => $on( 'wps_wsfw_wallet_action_registration_enable' ),
+			'signup_amount'           => (string) get_option( 'wps_wsfw_wallet_action_registration_amount', '' ),
+			'daily'                   => $on( 'wps_wsfw_wallet_action_daily_enable' ),
+			'daily_amount'            => (string) get_option( 'wps_wsfw_wallet_action_daily_amount', '' ),
 		);
 	}
 
